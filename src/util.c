@@ -134,9 +134,13 @@ int32_t
 ds_prime_num(int32_t min) {
   int32_t i;
 
-  /* find closest prime */
+  /* find closest prime.
+     Trial division only needs to check divisors up to sqrt(min): if min had
+     a factor larger than sqrt(min), it would necessarily have a matching
+     factor smaller than sqrt(min) as well, so any composite is still caught.
+     This reduces the per-candidate check from O(min) to O(sqrt(min)). */
 again:
-  for(min++, i = 2; i <= (min >> 1); ++i) {
+  for(min++, i = 2; i * i <= min; ++i) {
     if(min % i == 0)
       goto again;
   }
